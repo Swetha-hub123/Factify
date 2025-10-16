@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factify| Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+  <div id="bg-wrap"><canvas id="bg-canvas"></canvas></div>
+
+  <div class="container" style="display:block;max-width:900px;">
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo">D</div>
+        <div>
+          <h1>Dashboard</h1>
+          <p>AI Resume Autofill & Verification</p>
+        </div>
+      </div>
+
+      <div class="form">
+        <div class="input-group">
+          <label>Upload Your Resume</label>
+          <input type="file" id="resumeUpload" class="input" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+
+        <div class="input-group">
+          <label>Name</label>
+          <input type="text" id="autoName" class="input" placeholder="Name from resume" />
+        </div>
+
+        <div class="input-group">
+          <label> Email</label>
+          <input type="email" id="autoEmail" class="input" placeholder="Email from resume" />
+        </div>
+
+        <div class="input-group">
+  <label>Password</label>
+  <input type="password" id="password" class="input" placeholder="Enter your password" />
+</div>
+
+<div class="input-group">
+  <label>Confirm Password</label>
+  <input type="password" id="confirmPassword" class="input" placeholder="Confirm your password" />
+</div>
+
+<p id="errorMsg" style="color: red; margin-top: 5px;"></p>
+
+<script>
+  const form = document.getElementById("signupForm"); // make sure your form has id="signupForm"
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
+  const errorMsg = document.getElementById("errorMsg");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault(); // prevent form submission
+
+    const pwd = password.value;
+    const confirmPwd = confirmPassword.value;
+
+    const hasUppercase = /[A-Z]/.test(pwd);
+    const hasNumber = /\d/.test(pwd);
+    const hasSymbol = /[!@#$%^&*(),.?":{}|<>]/.test(pwd);
+
+    if (!hasUppercase || !hasNumber || !hasSymbol) {
+      errorMsg.textContent = "Password must contain at least one uppercase letter, one number, and one symbol.";
+      return;
+    }
+
+    if (pwd !== confirmPwd) {
+      errorMsg.textContent = "Passwords do not match.";
+      return;
+    }
+
+    errorMsg.textContent = "";
+    alert("Password set successfully!");
+    form.submit(); // or further processing
+  });
+</script>
+
+
+        <button class="btn" id="verifyBtn">Verify My Resume Jobs</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

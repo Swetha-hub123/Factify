@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factify| Recommendations</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="bg-wrap"><canvas id="bg-canvas"></canvas></div>
+
+  <div class="container" style="display:block;max-width:960px;">
+    <div class="info-panel">
+      <h1>your Job Recommendations</h1>
+      <p class="text-muted">AI-based suggestions matching your resume skills.</p>
+
+      <div id="jobList" style="margin-top:20px; display:grid; gap:16px;">
+        <!-- Populated dynamically by app.js -->
+      </div>
+<div class="recommendations">
+  <h2>Recommended Jobs for You</h2>
+  <p>AI-matched SDE opportunities from trusted companies</p>
+
+  <div class="job-container">
+    <!-- Each job card -->
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">Google</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Work on scalable systems, AI tools, and backend infrastructure.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Frontend Developer</h3>
+      <p class="company">Microsoft</p>
+      <p class="location">Hyderabad, India</p>
+      <p class="desc">Develop interactive UIs and optimize web performance.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Backend Engineer</h3>
+      <p class="company">Amazon</p>
+      <p class="location">Chennai, India</p>
+      <p class="desc">Design microservices and distributed systems for AWS.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Full Stack Developer</h3>
+      <p class="company">Meta</p>
+      <p class="location">Remote</p>
+      <p class="desc">Build scalable full-stack web applications with React and Node.js.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Data Engineer</h3>
+      <p class="company">Netflix</p>
+      <p class="location">Mumbai, India</p>
+      <p class="desc">Manage data pipelines and machine learning infrastructure.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Developer</h3>
+      <p class="company">Adobe</p>
+      <p class="location">Noida, India</p>
+      <p class="desc">Contribute to Adobe Cloud and develop creative AI tools.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>AI Developer</h3>
+      <p class="company">OpenAI</p>
+      <p class="location">San Francisco, USA</p>
+      <p class="desc">Work with LLMs and cutting-edge natural language systems.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">IBM</p>
+      <p class="location">Pune, India</p>
+      <p class="desc">Develop enterprise solutions and contribute to hybrid cloud.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>DevOps Engineer</h3>
+      <p class="company">Atlassian</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Automate deployment workflows and CI/CD systems.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">Uber</p>
+      <p class="location">Hyderabad, India</p>
+      <p class="desc">Work on mobility, backend APIs, and dynamic routing systems.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Backend Developer</h3>
+      <p class="company">Swiggy</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Develop real-time order management and tracking systems.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">Zomato</p>
+      <p class="location">Gurugram, India</p>
+      <p class="desc">Work on recommendation systems and delivery optimization.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Machine Learning Engineer</h3>
+      <p class="company">NVIDIA</p>
+      <p class="location">Pune, India</p>
+      <p class="desc">Build ML models and optimize performance on GPUs.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Developer</h3>
+      <p class="company">Salesforce</p>
+      <p class="location">Hyderabad, India</p>
+      <p class="desc">Work on CRM automation and AI-driven analytics.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>System Engineer</h3>
+      <p class="company">Infosys</p>
+      <p class="location">Chennai, India</p>
+      <p class="desc">Develop enterprise backend systems and APIs.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Developer</h3>
+      <p class="company">TCS</p>
+      <p class="location">Mumbai, India</p>
+      <p class="desc">Collaborate on scalable enterprise software projects.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">Flipkart</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Develop backend systems for e-commerce scale operations.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Full Stack Developer</h3>
+      <p class="company">Paytm</p>
+      <p class="location">Noida, India</p>
+      <p class="desc">Work with fintech APIs and secure payment solutions.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Software Engineer</h3>
+      <p class="company">CRED</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Work on sleek fintech applications and backend APIs.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <h3>Data Scientist</h3>
+      <p class="company">LinkedIn</p>
+      <p class="location">Bangalore, India</p>
+      <p class="desc">Develop data models for talent and job matching systems.</p>
+      <button class="apply-btn">Apply Now</button>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-small">Created by <b>Swetha</b></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
